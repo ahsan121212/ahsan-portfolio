@@ -40,10 +40,10 @@ export default function Hero() {
                 HELLO, I&apos;M
               </span>
 
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-medium text-slate-300 bg-white/[0.03] border border-white/[0.06]">
+              {/* <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-medium text-slate-300 bg-white/[0.03] border border-white/[0.06]">
                 <ShieldCheck className="w-3.5 h-3.5 text-blue-400" />
                 <span>{personal.statusIndicator}</span>
-              </div>
+              </div> */}
             </div>
 
             {/* Name */}
@@ -93,6 +93,11 @@ export default function Hero() {
                 <Mail className="w-4 h-4 text-slate-400 group-hover:text-blue-400 transition-colors" />
                 <span>Let&apos;s Connect</span>
               </a>
+
+              <div className="inline-flex items-center gap-2 px-3 py-3 rounded-full text-[15px] font-medium text-slate-300 bg-white/[0.03] border border-white/[0.06]">
+                <ShieldCheck className="w-4.5 h-4.5 text-blue-400" />
+                <span>{personal.statusIndicator}</span>
+              </div>
             </div>
 
 
