@@ -128,7 +128,7 @@ export default function Experience() {
                 )}
 
                 {/* Context Notice (e.g. World Bank bidding clarification for Bitlogix) */}
-                {exp.contextNotice && (
+                {/* {exp.contextNotice && (
                   <div className="mt-4 p-3.5 rounded-lg bg-blue-950/20 border border-blue-800/30 flex items-start gap-2.5">
                     <AlertCircle className="w-4 h-4 text-blue-400 shrink-0 mt-0.5" />
                     <p className="text-xs text-blue-200/90 leading-relaxed">
@@ -136,7 +136,7 @@ export default function Experience() {
                       {exp.contextNotice}
                     </p>
                   </div>
-                )}
+                )} */}
 
                 {/* Role Description */}
                 <p className="mt-5 text-sm sm:text-base text-slate-300 leading-relaxed">

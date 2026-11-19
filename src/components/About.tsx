@@ -79,7 +79,7 @@ export default function About() {
                 &ldquo;I believe successful technology adoption begins with understanding business problems and connecting them with the right solutions.&rdquo;
               </p>
               <p className="mt-2 text-xs font-semibold uppercase tracking-wider text-blue-400">
-                — Muhammad Ahsan Arshad
+                Muhammad Ahsan
               </p>
             </div>
 

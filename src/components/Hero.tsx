@@ -70,10 +70,10 @@ export default function Hero() {
             {/* CTA Group */}
             <div className="flex flex-wrap items-center gap-3.5 pt-2">
               <a
-                href="#projects"
+                href="#experience"
                 className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-sm font-semibold bg-blue-600 text-white hover:bg-blue-500 transition-all shadow-lg shadow-blue-600/25 active:scale-95 group"
               >
-                <span>Explore My Work</span>
+                <span>Companies Served</span>
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </a>
 
@@ -95,22 +95,7 @@ export default function Hero() {
               </a>
             </div>
 
-            {/* Target Audience Trust Badges */}
-            <div className="mt-12 pt-8 border-t border-white/[0.06]">
-              <p className="text-xs uppercase tracking-wider text-slate-400 font-semibold mb-3">
-                Value proposition tailored for
-              </p>
-              <div className="flex flex-wrap gap-2">
-                {personal.targetAudiences.map((audience) => (
-                  <span
-                    key={audience}
-                    className="inline-block px-3 py-1 rounded-md text-xs font-normal text-slate-300 bg-white/[0.02] border border-white/[0.05]"
-                  >
-                    {audience}
-                  </span>
-                ))}
-              </div>
-            </div>
+
           </motion.div>
 
           {/* RIGHT SIDE: Preserved Original Professional Photograph */}
