@@ -66,7 +66,7 @@ export const portfolioData = {
       "From international prospecting and client engagement to exploring emerging technologies, my work has helped me develop a perspective that brings business understanding and technological awareness together.",
       "I enjoy exploring new markets, understanding business challenges, and identifying opportunities where technology can make a meaningful difference.",
     ],
-    // statusIndicator: "Open to Strategic Discussions & Collaborations",
+    statusIndicator: "Open to Strategic Discussions & Collaborations",
     profileImage: "/images/ahsan-profile.jpg",
     cvFile: "/files/Ahsan-Arshad-CV.pdf",
     website: "https://ahsan.theuntolds.dev",
