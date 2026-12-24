@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const viewport: Viewport = {
-  themeColor: "#080c14",
+  themeColor: "#080d19",
   width: "device-width",
   initialScale: 1,
 };
@@ -43,9 +43,6 @@ export const metadata: Metadata = {
     index: true,
     follow: true,
   },
-  icons: {
-    icon: "/icon.png",
-  },
 };
 
 export default function RootLayout({
@@ -54,8 +51,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="dark scroll-smooth">
-      <body className="min-h-screen bg-[#07090e] text-[#f1f3f7] antialiased selection:bg-blue-600/30 selection:text-blue-200">
+    <html lang="en" className="dark scroll-smooth" data-theme="dark" suppressHydrationWarning>
+      <head>
+        {/* Apply the saved theme before paint to avoid a flash of the wrong theme. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: '(function(){try{var t=localStorage.getItem("ahsan-portfolio-theme");if(t==="light"){document.documentElement.dataset.theme="light";document.documentElement.classList.remove("dark");}}catch(e){}})();',
+          }}
+        />
+      </head>
+      <body className="min-h-screen bg-theme-body text-theme-copy antialiased selection:bg-blue-600/30 selection:text-theme-accent-soft">
         {children}
       </body>
     </html>

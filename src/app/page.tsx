@@ -1,3 +1,4 @@
+import ScrollExperience from "@/components/ScrollExperience";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import About from "@/components/About";
@@ -12,12 +13,14 @@ import Footer from "@/components/Footer";
 
 export default function Home() {
   return (
-    <div className="relative min-h-screen bg-[#06080d] text-[#f1f3f7] flex flex-col selection:bg-blue-600/30 selection:text-blue-200">
+    <div className="relative min-h-screen bg-theme-page text-theme-copy flex flex-col selection:bg-blue-600/30 selection:text-theme-accent-soft">
+      <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[2000] focus:rounded-lg focus:bg-theme-card focus:p-3 focus:text-theme-ink">Skip to content</a>
       {/* 1. Navigation */}
       <Navbar />
+      <ScrollExperience />
 
       {/* Main Content Sections */}
-      <main className="flex-1 w-full">
+      <main id="main-content" className="flex-1 w-full">
         {/* 2. Hero */}
         <Hero />
 
