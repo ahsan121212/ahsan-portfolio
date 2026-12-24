@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import { portfolioData } from "@/data/portfolio";
 import { meetingBookingUrl } from "@/data/booking";
 import {
@@ -8,6 +8,8 @@ import {
   Phone,
   MapPin,
   Send,
+  Loader2,
+  AlertCircle,
   Copy,
   Check,
   ArrowUpRight,
@@ -18,6 +20,10 @@ import LinkedInIcon from "@/components/icons/LinkedInIcon";
 export default function Contact() {
   const { personal } = portfolioData;
   const [copiedEmail, setCopiedEmail] = useState(false);
+  const [website, setWebsite] = useState("");
+  const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
+  const [feedback, setFeedback] = useState("");
+  const sendingRef = useRef(false);
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -35,13 +41,33 @@ export default function Contact() {
     }
   };
 
-  const handleFormSubmit = (e: React.FormEvent) => {
+  const handleFormSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const subject = encodeURIComponent(formData.subject || `Inquiry from ${formData.name}`);
-    const body = encodeURIComponent(
-      `Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`
-    );
-    window.location.href = `mailto:${personal.contact.email}?subject=${subject}&body=${body}`;
+    if (sendingRef.current) return;
+    sendingRef.current = true;
+    setStatus("sending");
+    setFeedback("");
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+        signal: AbortSignal.timeout(16_000),
+      });
+      const result = await response.json().catch(() => null);
+      if (!response.ok || result?.ok !== true) {
+        throw new Error(typeof result?.message === "string" ? result.message : "Unable to send your inquiry. Please try again.");
+      }
+      setStatus("success");
+      setFeedback("Thank you! Your inquiry has been sent successfully. I'll be in touch.");
+      setFormData({ name: "", email: "", subject: "", message: "" });
+      setWebsite("");
+    } catch (err) {
+      setStatus("error");
+      setFeedback(err instanceof Error && err.name !== "TimeoutError" && err.name !== "AbortError" ? err.message : "The request timed out. Please check your connection and try again.");
+    } finally {
+      sendingRef.current = false;
+    }
   };
 
   return (
@@ -210,13 +236,17 @@ export default function Contact() {
             className="lg:col-span-7 rounded-2xl p-6 sm:p-10 bg-theme-card border border-theme-interaction/[0.08] portfolio-card-shadow"
           >
             <h3 className="text-xl font-bold text-theme-ink tracking-tight mb-2">
-              Send a Direct Message
+              Send an Inquiry
             </h3>
             <p className="text-sm sm:text-base text-theme-secondary leading-relaxed mb-6">
-              Complete the fields below to launch a pre-composed correspondence directly to my official inbox.
+              Share a few details below and send your inquiry directly to my inbox. No email app is required.
             </p>
 
-            <form onSubmit={handleFormSubmit} className="space-y-4">
+            <form onSubmit={handleFormSubmit} className="space-y-4" aria-busy={status === "sending"}>
+              <div className="absolute h-px w-px overflow-hidden opacity-0 pointer-events-none" aria-hidden="true">
+                <label htmlFor="contact-website">Website (leave blank)</label>
+                <input id="contact-website" type="text" name="website" tabIndex={-1} autoComplete="off" value={website} onChange={(e) => setWebsite(e.target.value)} />
+              </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label htmlFor="name" className="block text-sm font-medium text-theme-secondary mb-1.5">
@@ -224,6 +254,9 @@ export default function Contact() {
                   </label>
                   <input
                     id="name"
+                    maxLength={100}
+                    autoComplete="name"
+                    disabled={status === "sending"}
                     type="text"
                     required
                     value={formData.name}
@@ -238,6 +271,9 @@ export default function Contact() {
                   </label>
                   <input
                     id="email"
+                    maxLength={254}
+                    autoComplete="email"
+                    disabled={status === "sending"}
                     type="email"
                     required
                     value={formData.email}
@@ -254,6 +290,9 @@ export default function Contact() {
                 </label>
                 <input
                   id="subject"
+                  maxLength={150}
+                  autoComplete="off"
+                  disabled={status === "sending"}
                   type="text"
                   required
                   value={formData.subject}
@@ -269,6 +308,9 @@ export default function Contact() {
                 </label>
                 <textarea
                   id="message"
+                  maxLength={3000}
+                  autoComplete="off"
+                  disabled={status === "sending"}
                   required
                   rows={4}
                   value={formData.message}
@@ -280,11 +322,19 @@ export default function Contact() {
 
               <button
                 type="submit"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold bg-blue-600 text-white hover:bg-blue-500 light:hover:bg-blue-700 transition-all shadow-lg shadow-blue-600/25 active:scale-95 cursor-pointer"
+                disabled={status === "sending"}
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold bg-blue-600 text-white hover:bg-blue-500 light:hover:bg-blue-700 transition-all shadow-lg shadow-blue-600/25 active:scale-95 cursor-pointer disabled:cursor-wait disabled:opacity-65"
               >
-                <Send className="w-4 h-4" />
-                <span>Send Message via Email</span>
+                {status === "sending" ? <Loader2 className="w-4 h-4 animate-spin" aria-hidden /> : <Send className="w-4 h-4" aria-hidden />}
+                <span>{status === "sending" ? "Sending..." : "Send Inquiry"}</span>
               </button>
+              {feedback && (
+                <div role={status === "error" ? "alert" : "status"} className={`flex items-start gap-2 rounded-xl border p-3 text-sm leading-relaxed ${status === "success" ? "border-theme-success/30 bg-theme-success/10 text-theme-success" : "border-amber-500/30 bg-amber-500/10 text-theme-ink"}`}>
+                  {status === "success" ? <Check className="mt-0.5 h-4 w-4 shrink-0" aria-hidden /> : <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />}
+                  <span>{feedback}</span>
+                </div>
+              )}
+              <p className="text-xs text-theme-muted">Your message and contact details are used to respond to your inquiry.</p>
             </form>
           </div>
         </div>

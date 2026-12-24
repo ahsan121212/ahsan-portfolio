@@ -114,9 +114,6 @@ export default function Footer() {
         {/* Dynamic Copyright Line */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-theme-muted">
           <p>© {currentYear} Muhammad Ahsan Arshad. All rights reserved.</p>
-          <p className="font-mono text-[11px] text-theme-muted">
-            theuntolds.dev × Next.js
-          </p>
         </div>
       </div>
     </footer>

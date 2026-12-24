@@ -227,6 +227,10 @@ export default function Navbar() {
         aria-label="Mobile navigation"
         aria-hidden={!mobileMenuOpen}
         inert={!mobileMenuOpen}
+        style={{
+          opacity: mobileMenuOpen ? 1 : 0,
+          pointerEvents: mobileMenuOpen ? "auto" : "none",
+        }}
         className={`mobile-menu fixed inset-0 flex xl:hidden flex-col bg-theme-page text-theme-ink ${mobileMenuOpen ? "mobile-menu-open" : ""
           }`}
       >
